@@ -18,21 +18,17 @@ jobs:
 
       - name: Install Godot and Templates
         run: |
-          # Install Godot Binary
+          mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable/
           wget https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
           unzip Godot_v4.2.1-stable_linux.x86_64.zip
           mv Godot_v4.2.1-stable_linux.x86_64 godot
-
-          # Install Export Templates
-          mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable/
           wget https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
           unzip Godot_v4.2.1-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
-          # Note: The zip might contain a subfolder, we need to ensure the templates are in the root of the version dir.
-          # However, typically unzipping it directly into the version folder works if it's the right structure.
 
       - name: Build APK
         run: |
           mkdir -p build/android
+          chmod +x ./godot
           ./godot --headless --export-release "Android" build/android/app.apk
 
       - name: Upload APK
